@@ -39,6 +39,8 @@ Ako imaš NVIDIA grafičku karticu, prepoznavanje govora je više puta brže —
 
 ## Korišćenje
 
+Kratko uputstvo za sve opcije: **[TUTORIJAL.md](TUTORIJAL.md)**.
+
 1. Ubaci snimke, muziku i slike u fasciklu **`ulaz`**.
 2. Dupli klik na **`Pokreni Claude.cmd`**.
 3. Napiši šta želiš, običnim rečima. Claude će reći šta planira, napraviti brzi pregled, proveriti ga i izvesti gotov video u fasciklu **`izlaz`**.
