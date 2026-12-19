@@ -62,9 +62,17 @@ Pop-Location
 if ($npmKod -ne 0) { Greska 'Instalacija Remotion-a nije uspela (vidi poruku iznad).' }
 
 Korak 'Claude Code'
+$env:Path = "$env:USERPROFILE\.local\bin;$env:APPDATA\npm;" + $env:Path
 if (Ima claude) { Write-Host 'već instaliran' } else {
-  Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
+  try { Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression } catch { Write-Host "Zvanični instaler nije uspeo: $_" -ForegroundColor Yellow }
   OsveziPath
+  $env:Path = "$env:USERPROFILE\.local\bin;$env:APPDATA\npm;" + $env:Path
+  if (-not (Ima claude)) {
+    Write-Host 'Pokušavam drugi način (npm)...'
+    npm install -g @anthropic-ai/claude-code
+    $env:Path = "$env:APPDATA\npm;" + $env:Path
+  }
+  if (Ima claude) { Write-Host 'Claude Code instaliran' -ForegroundColor Green }
 }
 
 Korak 'Preuzimam model za prepoznavanje govora (jednom, ~500 MB)'
