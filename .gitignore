@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+remotion/node_modules/
+remotion/out/
+ulaz/*
+rad/*
+izlaz/*
+!ulaz/.gitkeep
+!rad/.gitkeep
+!izlaz/.gitkeep
+.claude/settings.local.json

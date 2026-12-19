@@ -1,0 +1,15 @@
+{
+  "name": "animacije",
+  "private": true,
+  "description": "Remotion animacije za automatsku montažu (naslovi, donje trake, slajdovi, titlovi).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  }
+}

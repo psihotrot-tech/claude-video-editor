@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./ve:*)",
+      "Bash(./ve.cmd:*)",
+      "Bash(ve.cmd:*)",
+      "Bash(.venv/Scripts/python.exe -m alat:*)",
+      "Bash(.venv/bin/python -m alat:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(ls:*)",
+      "Read(./ulaz/**)",
+      "Read(./rad/**)",
+      "Read(./izlaz/**)",
+      "Edit(./rad/**)"
+    ],
+    "deny": [
+      "Edit(./ulaz/**)"
+    ]
+  }
+}
