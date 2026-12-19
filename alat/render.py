@@ -59,6 +59,14 @@ def _segment(s, i, W, H, fps, fit_default, preview, path):
     speed = float(s.get("brzina", 1.0))
     jac = float(s.get("jacina", 1.0))
     has_audio = False
+    if s.get("pozadina") and "src" in s and kind(s["src"]) == "video":
+        from .pozadina import zameni
+        m0 = info(s["src"])
+        a0 = max(0.0, float(s.get("in", 0)))
+        b0 = min(float(s.get("out", m0["trajanje"])), m0["trajanje"])
+        novi = zameni(s["src"], s["pozadina"], a0, b0, s.get("pozadina_metoda", "auto"), brzo=preview)
+        s = {k: v for k, v in s.items() if k != "pozadina"}
+        s.update({"src": rel(novi), "in": 0.0, "out": round(b0 - a0, 3)})
     if "src" not in s:
         dur = float(s.get("trajanje", 2.0))
         color = str(s.get("boja", "#000000")).replace("#", "0x")

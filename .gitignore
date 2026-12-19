@@ -10,3 +10,4 @@ izlaz/*
 !rad/.gitkeep
 !izlaz/.gitkeep
 .claude/settings.local.json
+modeli/

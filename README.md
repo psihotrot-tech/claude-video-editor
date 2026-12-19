@@ -15,12 +15,14 @@ Ispod haube rade četiri besplatna programa:
 | **FFmpeg** | seče, spaja, menja format, dodaje titlove, muziku i prelaze, izvozi MP4 |
 | **Whisper** (faster-whisper) | pretvara govor u tekst sa tačnim vremenom svake reči — srpski i engleski |
 | **Remotion** | animirani naslovi, donje trake sa imenom, slajdovi, brojke |
+| **Robust Video Matting** | AI model koji odvaja osobu od pozadine u videu (preuzima se sam, 15 MB) |
 
 ## Šta ume
 
 - **Govor u kameru** (YouTube, podkast, predavanje): seče tišine, „eee/mmm", ponovljene i pogrešne rečenice; dodaje titlove; ujednačava zvuk na −14 LUFS.
 - **Kratki klipovi** (TikTok, Reels, Shorts): pronalazi najbolje momente, seče 9:16, prati lice, animirani titlovi i naslov-udica.
 - **Montaža uz muziku** (putovanja, događaji, reklame): rezovi u ritmu pesme, prelazi, usporavanje, korekcija boje.
+- **Zamena pozadine**: iza osobe stavlja boju, sliku, drugi video ili zamućenu pozadinu — bez zelenog platna (AI), ili precizno sa zelenim platnom.
 - **Animacije**: naslovi, donje trake, objašnjenja u koracima, animirane brojke — ili ceo video bez kamere.
 - Titlovi latinicom ili ćirilicom, sa ispravnim slovima Š, Đ, Č, Ć, Ž.
 
@@ -51,6 +53,9 @@ Iz ulaz/podkast.mp4 izvuci 5 najzanimljivijih momenata od 30-45 sekundi za Insta
 ```
 ```
 Napravi video od svih snimaka u ulaz/more uz ulaz/leto.mp3, 9:16, 30 sekundi, sa naslovom "Leto 2026".
+```
+```
+Zameni pozadinu iza mene u ulaz/intervju.mp4 slikom ulaz/kancelarija.jpg i dodaj titlove.
 ```
 ```
 Napravi objašnjenje u 4 koraka kako se pravi kafa, 16:9, sa muzikom ulaz/lagana.mp3.
@@ -95,5 +100,5 @@ ulaz/  rad/  izlaz/       tvoji snimci / radni fajlovi / gotovi video
 
 ## Licence
 
-Kod u ovom repozitorijumu: MIT. Korišćeni programi imaju svoje licence: FFmpeg (LGPL/GPL), faster-whisper (MIT) i Whisper modeli (MIT), OpenCV (Apache 2.0), Montserrat font (SIL OFL 1.1, `fonts/OFL.txt`).
+Kod u ovom repozitorijumu: MIT. Korišćeni programi imaju svoje licence: FFmpeg (LGPL/GPL), faster-whisper (MIT) i Whisper modeli (MIT), OpenCV (Apache 2.0), Montserrat font (SIL OFL 1.1, `fonts/OFL.txt`), ONNX Runtime (MIT). Model Robust Video Matting (GPL-3.0) se ne nalazi u repozitorijumu, već se preuzima pri prvoj upotrebi sa njegove zvanične GitHub stranice.
 **Remotion** je besplatan za pojedince, neprofitne organizacije i firme do 3 zaposlena; veće firme za komercijalnu upotrebu trebaju licencu — vidi [remotion.dev/license](https://www.remotion.dev/license).

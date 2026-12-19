@@ -78,6 +78,13 @@ if (Ima claude) { Write-Host 'već instaliran' } else {
 Korak 'Preuzimam model za prepoznavanje govora (jednom, ~500 MB)'
 & .\.venv\Scripts\python.exe -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8'); print('model spreman')"
 
+Korak 'Preuzimam AI model za zamenu pozadine (15 MB)'
+New-Item -ItemType Directory -Force -Path 'modeli' | Out-Null
+if (-not (Test-Path 'modeli\rvm_mobilenetv3_fp32.onnx')) {
+  try { Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx' -OutFile 'modeli\rvm_mobilenetv3_fp32.onnx' }
+  catch { Write-Host 'Model će se preuzeti kasnije, pri prvoj upotrebi.' -ForegroundColor Yellow }
+} else { Write-Host 'već preuzet' }
+
 foreach ($d in 'ulaz', 'rad', 'izlaz') { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 
 Korak 'Provera'

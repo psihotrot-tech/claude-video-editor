@@ -80,6 +80,16 @@ def main(argv=None):
     p.add_argument("--providno", action="store_true", help="providna pozadina (.mov) za preklapanje")
     p.add_argument("--browser", default=None, help=argparse.SUPPRESS)
 
+    p = sp.add_parser("pozadina", help="zameni pozadinu iza osobe (zeleno platno ili AI)")
+    p.add_argument("fajl")
+    p.add_argument("--pozadina", default="zamuceno", help='boja "#1a1a2e", slika, video ili "zamuceno"')
+    p.add_argument("--od", type=float, default=0)
+    p.add_argument("--do", type=float, default=None)
+    p.add_argument("--metoda", default="auto", help="auto | zeleno | ai")
+    p.add_argument("--providno", action="store_true", help="samo osoba, providna pozadina (.mov)")
+    p.add_argument("--brzo", action="store_true", help="brže, malo grublje ivice")
+    p.add_argument("--izlaz", default=None)
+
     sp.add_parser("pomoc", help="kratko uputstvo")
 
     a = ap.parse_args(argv)
@@ -135,6 +145,9 @@ def main(argv=None):
         elif a.cmd == "fokus":
             from .fokus import focus_x
             log(f"fokus_x = {focus_x(a.fajl, a.od, getattr(a, 'do')):.3f}")
+        elif a.cmd == "pozadina":
+            from .pozadina import zameni
+            zameni(a.fajl, a.pozadina, a.od, getattr(a, "do"), a.metoda, a.izlaz, a.providno, a.brzo)
         elif a.cmd == "animacija":
             from .animacija import render_animation
             render_animation(a.kompozicija, a.props, a.izlaz, a.providno, a.browser)

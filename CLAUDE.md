@@ -25,6 +25,7 @@ Pokreći ga iz korena projekta: `./ve <komanda>` (Git Bash / Mac / Linux) ili `v
 | `./ve pregled video.mp4 [--n 12 --kolone 4 --od 10 --do 40]` | JPG sa kadrovima — **otvori ga alatom Read da vidiš snimak** |
 | `./ve fokus ulaz/a.mp4 [--od --do]` | gde je lice (0–1 po širini), za vertikalni isečak |
 | `./ve provera izlaz/x.mp4` | kontrola: trajanje, glasnoća (LUFS), crni kadrovi |
+| `./ve pozadina ulaz/a.mp4 --pozadina "#1d3557"\|ulaz/slika.jpg\|ulaz/video.mp4\|zamuceno [--od --do --metoda auto\|zeleno\|ai --providno --brzo]` | zamena pozadine iza osobe → `rad/a/pozadina_....mp4` (ili `.mov` sa `--providno`) |
 | `./ve animacija Naslov\|DonjaTraka\|Slajdovi\|Titlovi\|Brojka --props '{...}' [--providno] [--izlaz rad/x.mov]` | Remotion animacija |
 
 ## Kako radiš (uvek ovim redom)
@@ -65,7 +66,7 @@ Kad nešto ne uspe, pročitaj grešku, ispravi plan i pokušaj ponovo — ne odu
 
 - **format**: `16:9`, `9:16` (TikTok/Reels/Shorts), `1:1`, `4:5`, `4k`, `720p`, `izvorni` ili `1920x1080`.
 - **uklapanje** (za ceo plan ili po segmentu): `isecanje` (popuni kadar, iseče višak — podrazumevano kad menjaš format), `zamuceno` (ceo kadar + zamućena pozadina), `ceo` (crne trake).
-- **segment** polja: `src`, `in`/`out` (sekunde u izvornom fajlu), `brzina` (0.25–4), `jacina` (0 = bez zvuka, 1 = normalno), `zum` (1.0–2.0, „punch-in"), `fokus_x`/`fokus_y` (0–1 tačka koja se centrira; `"auto"` = lice), `pojava`/`nestanak` (fade iz/u crno, s), `korekcija` `{"svetlina":0.05,"kontrast":1.1,"zasicenost":1.2,"gama":1}`, `crno_belo`, `filter` (sirovi ffmpeg video filter, za napredne efekte), za slike `trajanje` i `kenburns` (`true` ili `"udalji"`), za praznu boju `boja` + `trajanje`.
+- **segment** polja: `src`, `in`/`out` (sekunde u izvornom fajlu), `brzina` (0.25–4), `jacina` (0 = bez zvuka, 1 = normalno), `zum` (1.0–2.0, „punch-in"), `fokus_x`/`fokus_y` (0–1 tačka koja se centrira; `"auto"` = lice), `pojava`/`nestanak` (fade iz/u crno, s), `korekcija` `{"svetlina":0.05,"kontrast":1.1,"zasicenost":1.2,"gama":1}`, `crno_belo`, `filter` (sirovi ffmpeg video filter, za napredne efekte), `pozadina` (zamena pozadine iza osobe samo za taj deo: boja `"#1d3557"`, slika, video ili `"zamuceno"`; `pozadina_metoda`: `auto`/`zeleno`/`ai`), za slike `trajanje` i `kenburns` (`true` ili `"udalji"`), za praznu boju `boja` + `trajanje`.
 - **prelaz** (između svih segmenata; izostavi za obične rezove): `pretapanje`, `crno`, `belo`, `levo`, `desno`, `gore`, `brisanje`, `krug`, `zum`, `zamucenje`, `piksel` (ili bilo koji ffmpeg xfade naziv). Za govor (čišćenje) **ne koristi prelaze** — obični rezovi.
 - **titlovi** se prave automatski iz transkripta svakog izvornog snimka i preračunavaju na nove rezove. Stilovi: `tiktok` (2–4 reči, trenutna reč istaknuta), `jednarec` (jedna po jedna, velika), `klasicni` (rečenice dole). Opcije: `pozicija` dole|sredina|gore, `velicina`, `boja`, `isticanje`, `velika_slova`, `reci_po_redu`, `jezik`, `pismo`.
 - **natpisi**: jednostavan tekst preko slike bez Remotion-a (pozicija: gore, sredina, dole, dole-levo, gore-levo).
@@ -79,6 +80,7 @@ Kad nešto ne uspe, pročitaj grešku, ispravi plan i pokušaj ponovo — ne odu
 - **Kratki klipovi iz dugog videa** → veština `kratki-klipovi`.
 - **Montaža snimaka uz muziku** → veština `montaza-uz-muziku`.
 - **Animacije, naslovi, objašnjenja** → veština `animacije`.
+- **Zamena ili zamućenje pozadine** → veština `zamena-pozadine`.
 
 ## Saveti
 
