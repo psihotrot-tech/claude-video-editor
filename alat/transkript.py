@@ -55,11 +55,16 @@ def transcribe(src, jezik="auto", model=None, pismo="latinica", uredjaj="auto"):
     wd = work_dir(src)
     wav = wd / "zvuk16k.wav"
     log(f"Izdvajam zvuk iz {meta['fajl']} ({tc(meta['trajanje'])})")
-    ffmpeg(["-i", src, "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", wav])
+    ffmpeg(["-i", src, "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "-map_metadata", "-1",
+            "-fflags", "+bitexact", "-flags:a", "+bitexact", wav])
 
     m, model_name = _load_model(model, uredjaj)
     lang = None if jezik in (None, "auto") else jezik
-    segments, inf = m.transcribe(str(wav), language=lang, word_timestamps=True, vad_filter=True,
+    import wave
+    import numpy as np
+    with wave.open(str(wav), "rb") as wf:
+        audio = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    segments, inf = m.transcribe(audio, language=lang, word_timestamps=True, vad_filter=True,
                                  beam_size=5, condition_on_previous_text=False)
     detected = inf.language
     conv = pismo if detected in SLAVIC else None

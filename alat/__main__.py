@@ -143,6 +143,13 @@ def main(argv=None):
         sys.exit(1)
     except KeyboardInterrupt:
         sys.exit(130)
+    except Exception as e:  # kratka poruka umesto dugog ispisa; VE_DEBUG=1 za ceo ispis
+        import os
+        if os.environ.get("VE_DEBUG"):
+            raise
+        print(f"GREŠKA ({type(e).__name__}): {e}", file=sys.stderr)
+        print("Za detalje pokreni ponovo sa VE_DEBUG=1.", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
